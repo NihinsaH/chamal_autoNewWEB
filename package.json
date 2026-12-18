@@ -5,9 +5,9 @@
   "description": "Car Service website template (AutoMax) by Ricky's Web Templates",
   "homepage": "https://www.rickyswebtemplates.com/free-web-templates/car-service",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "preview": "next build && npx --yes serve out"
+    "dev": "node node_modules/next/dist/bin/next dev",
+    "build": "node node_modules/next/dist/bin/next build",
+    "preview": "node node_modules/next/dist/bin/next build && npx --yes serve out"
   },
   "dependencies": {
     "@fontsource-variable/oswald": "^5.2.5",
