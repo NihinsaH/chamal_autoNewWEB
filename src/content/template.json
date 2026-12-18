@@ -13,10 +13,10 @@
     "copyright": "CHAMAL AUTO PARTS GARAGE. All rights reserved."
   },
   "topbar": {
-    "hours": "[Business Hours Placeholder]",
-    "phone": "[Phone Number Placeholder]",
-    "email": "[Email Address Placeholder]",
-    "address": "[Business Address Placeholder], Sri Lanka"
+    "hours": "8 a.m to 6 p.m",
+    "phone": "076-6811612",
+    "email": "chamalsanjeewa@gmail.com",
+    "address": "No,471/1,Wackwella Road, Wackwella,Galle, Sri Lanka"
   },
   "nav": [
     { "title": "Home", "id": "home" },
@@ -27,7 +27,7 @@
     { "title": "Customer Reviews", "id": "reviews" },
     { "title": "Contact Us", "id": "contact" }
   ],
-  "cta": { "title": "WhatsApp Us", "url": "https://wa.me/94XXXXXXXXX" },
+  "cta": { "title": "WhatsApp Us", "url": "https://wa.me/94766811612" },
   "hero": {
     "id": "home",
     "eyebrow": "Trusted garage services in Sri Lanka",
@@ -35,8 +35,8 @@
     "titleHighlight": "your vehicle",
     "description": "CHAMAL AUTO PARTS GARAGE supports cars, vans, jeeps and lorries with professional garage services and spare parts sales. Contact us for the support you need.",
     "primaryCta": { "title": "Our Services", "url": "#services" },
-    "secondaryCta": { "title": "Call Us", "url": "tel:+94XXXXXXXXX" },
-    "whatsappCta": { "title": "WhatsApp Us", "url": "https://wa.me/94XXXXXXXXX" },
+    "secondaryCta": { "title": "Call Us", "url": "tel:+94766811612" },
+    "whatsappCta": { "title": "WhatsApp Us", "url": "https://wa.me/94766811612" },
     "features": ["Cars, vans, jeeps & lorries", "Garage services & spare parts", "Serving customers across Sri Lanka"],
     "image": "/images/car-service/hero.jpg",
     "imageLabel": "Hero – 1920×1080",
@@ -140,7 +140,7 @@
     "hoursLabel": "Opening hours",
     "whatsappLabel": "WhatsApp",
     "whatsappNumber": "[WhatsApp Number Placeholder]",
-    "whatsappUrl": "https://wa.me/94XXXXXXXXX",
+    "whatsappUrl": "https://wa.me/94766811612",
     "mapLabel": "Map – Google Maps",
     "mapConsent": {"text": "The map is loaded from Google Maps, which may set its own cookies. It will be shown only after you accept marketing cookies.", "button": "Accept and show map", "openLink": "Open in Google Maps"}
   },
@@ -150,11 +150,11 @@
     "navTitle": "Menu",
     "contactTitle": "Contact",
     "whatsappLabel": "WhatsApp",
-    "whatsappUrl": "https://wa.me/94XXXXXXXXX",
+    "whatsappUrl": "https://wa.me/94766811612",
     "social": [
       { "name": "Facebook", "href": "#" },
       { "name": "Instagram", "href": "#" },
-      { "name": "WhatsApp", "href": "https://wa.me/94XXXXXXXXX" }
+      { "name": "WhatsApp", "href": "https://wa.me/94766811612" }
     ]
   }
 }
