@@ -1,149 +1,160 @@
-{
+﻿{
   "meta": {
-    "title": "AutoMax — Car service Zagreb",
-    "description": "Service and repair for all car makes. Minor and major service, diagnostics, brakes, air conditioning and tyres."
+    "title": "CHAMAL AUTO PARTS GARAGE | Vehicle Repair & Spare Parts in Sri Lanka",
+    "description": "CHAMAL AUTO PARTS GARAGE provides vehicle repair, maintenance, mechanical inspection and spare parts sales for cars, vans, jeeps and lorries in Sri Lanka."
   },
   "general": {
-    "companyName": "AutoMax",
-    "companyTagline": "Car service",
+    "companyName": "CHAMAL AUTO PARTS GARAGE",
+    "companyTagline": "Auto Parts & Garage Services",
     "open": "Open menu",
     "close": "Close menu",
     "backToTop": "Back to top",
-    "colorPicker": "Choose color",
-    "copyright": "AutoMax Ltd. All rights reserved."
+    "colorPicker": "Choose colour",
+    "copyright": "CHAMAL AUTO PARTS GARAGE. All rights reserved."
   },
   "topbar": {
-    "hours": "Mon–Fri 7:30–19:00 · Sat 8:00–13:00",
-    "phone": "+385 1 345 6789",
-    "email": "service@example.com",
-    "address": "Slavonska avenija 50, Zagreb"
+    "hours": "[Business Hours Placeholder]",
+    "phone": "[Phone Number Placeholder]",
+    "email": "[Email Address Placeholder]",
+    "address": "[Business Address Placeholder], Sri Lanka"
   },
   "nav": [
-    { "title": "Services", "id": "services" },
-    { "title": "About", "id": "about" },
-    { "title": "How we work", "id": "process" },
-    { "title": "Prices", "id": "prices" },
-    { "title": "Contact", "id": "contact" }
+    { "title": "Home", "id": "home" },
+    { "title": "About Us", "id": "about" },
+    { "title": "Our Services", "id": "services" },
+    { "title": "Spare Parts", "id": "spare-parts" },
+    { "title": "Workshop Gallery", "id": "gallery" },
+    { "title": "Customer Reviews", "id": "reviews" },
+    { "title": "Contact Us", "id": "contact" }
   ],
-  "cta": { "title": "Book service", "url": "#booking" },
+  "cta": { "title": "WhatsApp Us", "url": "https://wa.me/94XXXXXXXXX" },
   "hero": {
-    "id": "booking",
-    "eyebrow": "Authorised service · since 2005",
-    "titleStart": "Reliable service for",
-    "titleHighlight": "your car",
-    "description": "Fast diagnostics, genuine parts and fair prices. We service all makes of cars and vans.",
-    "primaryCta": { "title": "Our services", "url": "#services" },
-    "secondaryCta": { "title": "Call us", "url": "tel:+38513456789" },
-    "features": ["Warranty on all work", "Genuine parts", "Courtesy car"],
+    "id": "home",
+    "eyebrow": "Trusted garage services in Sri Lanka",
+    "titleStart": "Reliable care for",
+    "titleHighlight": "your vehicle",
+    "description": "CHAMAL AUTO PARTS GARAGE supports cars, vans, jeeps and lorries with professional garage services and spare parts sales. Contact us for the support you need.",
+    "primaryCta": { "title": "Our Services", "url": "#services" },
+    "secondaryCta": { "title": "Call Us", "url": "tel:+94XXXXXXXXX" },
+    "whatsappCta": { "title": "WhatsApp Us", "url": "https://wa.me/94XXXXXXXXX" },
+    "features": ["Cars, vans, jeeps & lorries", "Garage services & spare parts", "Serving customers across Sri Lanka"],
     "image": "/images/car-service/hero.jpg",
-    "imageLabel": "Hero · 1920×1080",
+    "imageLabel": "Hero – 1920×1080",
     "form": {
-      "title": "Book an appointment",
-      "description": "Send us a request and we'll get back to you within an hour.",
+      "title": "Send an Enquiry",
+      "description": "Share your vehicle details and the support you need. This form opens your e-mail app to send the enquiry (it is not automatically submitted to our system).",
       "name": "Full name",
-      "phone": "Phone",
-      "car": "Car make and model",
-      "service": "Service",
+      "phone": "Phone number",
+      "car": "Vehicle make and model",
+      "service": "Enquiry type",
       "date": "Preferred date",
-      "submit": "Send request",
-      "services": ["Minor service", "Major service", "Diagnostics", "Brakes", "Air conditioning", "Tyres", "Other"]
+      "submit": "Send Enquiry via E-mail",
+      "note": "For a faster response, you may also contact us via WhatsApp once our number is configured.",
+      "services": ["Vehicle repair", "Vehicle maintenance", "Mechanical inspection", "Spare parts enquiry", "Other"]
     }
   },
   "stats": [
-    { "value": "20+", "label": "years of experience" },
-    { "value": "15,000+", "label": "cars serviced" },
-    { "value": "12", "label": "certified mechanics" },
-    { "value": "4.9", "label": "average rating" }
+    { "value": "Cars", "label": "Serviced with care" },
+    { "value": "Vans", "label": "Commercial & personal" },
+    { "value": "Jeeps", "label": "On-road & utility" },
+    { "value": "Lorries", "label": "Light & heavy duty" }
   ],
   "services": {
     "id": "services",
-    "eyebrow": "Services",
-    "title": "Everything your car needs",
-    "description": "From routine maintenance to complex repairs — modern equipment and experienced mechanics under one roof.",
+    "eyebrow": "Our Services",
+    "title": "Garage services you can rely on",
+    "description": "We handle a range of automotive needs for cars, vans, jeeps and lorries. Contact us to discuss your vehicle and the service you require.",
     "items": [
-      { "icon": "wrench", "title": "Routine service", "description": "Minor and major service to manufacturer spec, keeping your warranty intact.", "price": "from €89" },
-      { "icon": "chip", "title": "Computer diagnostics", "description": "Fast fault code reading and precise troubleshooting.", "price": "from €35" },
-      { "icon": "shield", "title": "Brakes", "description": "Pads, discs and brake fluid replacement with a full system check.", "price": "from €70" },
-      { "icon": "cloud", "title": "Air conditioning", "description": "Recharge, disinfection and A/C repairs.", "price": "from €55" },
-      { "icon": "bolt", "title": "Auto electrics", "description": "Batteries, alternators, electronics and lighting.", "price": "from €40" },
-      { "icon": "cog", "title": "Tyres & alignment", "description": "Tyre fitting and balancing, wheel alignment and tyre storage.", "price": "from €30" }
+      { "icon": "wrench", "title": "Vehicle Repair", "description": "General repair support for cars, vans, jeeps and lorries. Contact us with your vehicle details for assistance.", "price": "Enquire for pricing (LKR)" },
+      { "icon": "cog", "title": "Vehicle Maintenance", "description": "Routine maintenance support to help keep your vehicle in good working order.", "price": "Enquire for pricing (LKR)" },
+      { "icon": "chip", "title": "Mechanical Inspection", "description": "Mechanical inspection support to help identify issues and plan the next steps for your vehicle.", "price": "Enquire for pricing (LKR)" },
+      { "icon": "shield", "title": "Brake & Safety Checks", "description": "Inspection and repair support related to brakes and key safety components. Contact us for details.", "price": "Enquire for pricing (LKR)" },
+      { "icon": "bolt", "title": "Electrical & Battery Support", "description": "Support for common electrical and battery-related concerns. Enquire to confirm availability for your vehicle.", "price": "Enquire for pricing (LKR)" },
+      { "icon": "cloud", "title": "Spare Parts Sales", "description": "Spare parts enquiries and sales for a range of vehicles. Please contact us to confirm availability.", "price": "Enquire for pricing (LKR)" }
     ]
   },
   "about": {
     "id": "about",
-    "eyebrow": "Why us",
-    "title": "A garage trusted by over 5,000 drivers",
-    "description": "AutoMax is a family-run garage with more than 20 years of experience. We invest in the latest diagnostic equipment and ongoing training, and agree every repair with you up front — no hidden costs.",
+    "eyebrow": "About Us",
+    "title": "A local garage built on practical service",
+    "description": "CHAMAL AUTO PARTS GARAGE is a Sri Lankan garage business providing vehicle repair, maintenance, mechanical inspection and spare parts sales. We work with cars, vans, jeeps and lorries, and we aim to give customers clear, honest support for their automotive needs.",
     "image": "/images/car-service/about-workshop.jpg",
-    "imageLabel": "Workshop · 900×1100",
-    "badge": { "value": "20+", "label": "years of experience" },
+    "imageLabel": "Workshop – 900×1100",
+    "badge": { "value": "SL", "label": "Serving Sri Lanka" },
     "checklist": [
-      "Fixed quote before any repair",
-      "12-month warranty on labour",
-      "Genuine and OEM parts",
-      "Courtesy car on request",
-      "Online status tracking",
-      "Pay in instalments"
+      "Service for cars, vans, jeeps & lorries",
+      "Repair and maintenance support",
+      "Mechanical inspection support",
+      "Spare parts enquiries welcome",
+      "Clear communication before work begins",
+      "Contact us for details and availability"
     ],
     "phoneLabel": "Have a question? Call"
   },
-  "process": {
-    "id": "process",
-    "eyebrow": "How we work",
-    "title": "Back on the road in 4 steps",
-    "steps": [
-      { "title": "Book", "description": "Online, by phone or in person — pick a time that suits you." },
-      { "title": "Diagnose", "description": "We inspect your car and send you a quote before any work starts." },
-      { "title": "Repair", "description": "Once you approve, we fix it quickly and properly." },
-      { "title": "Pick up", "description": "Your car comes back washed, with an invoice and a clear explanation." }
-    ]
+  "spareParts": {
+    "id": "spare-parts",
+    "eyebrow": "Spare Parts",
+    "title": "Spare parts for your vehicle",
+    "description": "We handle spare parts enquiries and sales for cars, vans, jeeps and lorries. Availability varies — please contact us with your vehicle details and the part you need.",
+    "note": "Product availability and pricing are confirmed on enquiry. No online ordering is available on this website.",
+    "items": [
+      { "icon": "cog", "title": "Engine & Mechanical Parts", "description": "Enquire about mechanical and engine-related parts for your vehicle make and model." },
+      { "icon": "shield", "title": "Brake & Suspension Parts", "description": "Contact us to check availability of brake and suspension-related parts." },
+      { "icon": "bolt", "title": "Electrical & Battery Parts", "description": "Ask about batteries and common electrical parts for your vehicle." },
+      { "icon": "wrench", "title": "Service & Maintenance Items", "description": "Enquire about routine service items and maintenance-related parts." }
+    ],
+    "cta": { "title": "Enquire About Parts", "url": "#contact" }
   },
-  "pricing": {
-    "id": "prices",
-    "eyebrow": "Packages",
-    "title": "Service packages",
-    "popular": "Most popular",
-    "button": "Choose package",
-    "packages": [
-      { "name": "Minor service", "price": "€89", "period": "labour included", "featured": false, "features": ["Oil and oil filter change", "Fluid level check", "Brake check", "Fault code reading"] },
-      { "name": "Major service", "price": "€249", "period": "labour included", "featured": true, "features": ["Everything in minor service", "All filters replaced", "Spark plugs replaced", "Suspension check", "Free car wash"] },
-      { "name": "Premium", "price": "€399", "period": "labour included", "featured": false, "features": ["Everything in major service", "A/C service", "Brake fluid", "Courtesy car"] }
+  "gallery": {
+    "id": "gallery",
+    "eyebrow": "Workshop Gallery",
+    "title": "A look at our workshop",
+    "description": "Photos of our workshop and work will be added here. Replace these placeholders with your own images when ready.",
+    "items": [
+      { "image": "/images/car-service/hero.jpg", "label": "Workshop photo placeholder 1", "caption": "Workshop Photo Placeholder" },
+      { "image": "/images/car-service/about-workshop.jpg", "label": "Workshop photo placeholder 2", "caption": "Workshop Photo Placeholder" },
+      { "image": "/images/car-service/hero.jpg", "label": "Workshop photo placeholder 3", "caption": "Workshop Photo Placeholder" },
+      { "image": "/images/car-service/about-workshop.jpg", "label": "Workshop photo placeholder 4", "caption": "Workshop Photo Placeholder" }
     ]
   },
   "testimonials": {
-    "eyebrow": "Reviews",
+    "id": "reviews",
+    "eyebrow": "Customer Reviews",
     "title": "What our customers say",
-    "items": [
-      { "quote": "Fast, fair and no surprises on the invoice. Finally a garage I can trust.", "name": "Tomislav R.", "car": "Škoda Octavia" },
-      { "quote": "Their diagnostics found a fault two other garages missed. Highly recommended!", "name": "Martina J.", "car": "Volkswagen Golf" },
-      { "quote": "A courtesy car and my car returned washed. That kind of service is rare.", "name": "Dario M.", "car": "BMW 3 Series" }
-    ]
+    "placeholderTitle": "Customer reviews coming soon",
+    "placeholderBody": "Genuine customer reviews will be added here once available. No sample or fictional reviews are displayed on this website.",
+    "items": []
   },
   "brands": {
-    "title": "We service all makes",
-    "items": ["Volkswagen", "Škoda", "Audi", "BMW", "Mercedes", "Renault", "Peugeot", "Toyota"]
+    "title": "Vehicles we work with",
+    "items": ["Cars", "Vans", "Jeeps", "Lorries"]
   },
   "contact": {
     "id": "contact",
-    "eyebrow": "Contact",
-    "title": "Visit us",
-    "description": "You'll find us on Slavonska avenija, with plenty of customer parking.",
+    "eyebrow": "Contact Us",
+    "title": "Get in touch",
+    "description": "Contact CHAMAL AUTO PARTS GARAGE for vehicle repairs, maintenance, mechanical inspections or spare parts enquiries. Replace the placeholder details below with your actual contact information.",
     "addressLabel": "Address",
     "phoneLabel": "Phone",
-    "emailLabel": "Email",
+    "emailLabel": "E-mail",
     "hoursLabel": "Opening hours",
-    "mapLabel": "Map · Google Maps",
-    "mapConsent": {"text": "The map is loaded from Google Maps, which sets its own cookies. We'll show it once you accept marketing cookies.", "button": "Accept and show map", "openLink": "Open in Google Maps"}
+    "whatsappLabel": "WhatsApp",
+    "whatsappNumber": "[WhatsApp Number Placeholder]",
+    "whatsappUrl": "https://wa.me/94XXXXXXXXX",
+    "mapLabel": "Map – Google Maps",
+    "mapConsent": {"text": "The map is loaded from Google Maps, which may set its own cookies. It will be shown only after you accept marketing cookies.", "button": "Accept and show map", "openLink": "Open in Google Maps"}
   },
   "footer": {
-    "description": "A family-run garage with over 20 years of experience. Service and repair for all car makes.",
+    "description": "CHAMAL AUTO PARTS GARAGE provides vehicle repair, maintenance, mechanical inspection and spare parts sales for cars, vans, jeeps and lorries in Sri Lanka.",
     "servicesTitle": "Services",
     "navTitle": "Menu",
     "contactTitle": "Contact",
+    "whatsappLabel": "WhatsApp",
+    "whatsappUrl": "https://wa.me/94XXXXXXXXX",
     "social": [
       { "name": "Facebook", "href": "#" },
       { "name": "Instagram", "href": "#" },
-      { "name": "YouTube", "href": "#" }
+      { "name": "WhatsApp", "href": "https://wa.me/94XXXXXXXXX" }
     ]
   }
 }

@@ -1,7 +1,8 @@
-import "@fontsource-variable/oswald";
+﻿import "@fontsource-variable/oswald";
 import { ArrowRightIcon, CheckIcon, StarIcon } from "@heroicons/react/20/solid";
 import {
   BoltIcon,
+  ChatBubbleLeftRightIcon,
   CheckCircleIcon,
   ClockIcon,
   CloudIcon,
@@ -54,7 +55,7 @@ function Logo({ c }: { c: CarServiceContent }) {
         <WrenchScrewdriverIcon className="h-6 w-6" aria-hidden="true" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-2xl font-bold uppercase tracking-wide">{c.general.companyName}</span>
+        <span className="font-display text-xl font-bold uppercase tracking-wide sm:text-2xl">{c.general.companyName}</span>
         <span className="text-[10px] font-semibold uppercase tracking-[0.3em] opacity-60">{c.general.companyTagline}</span>
       </span>
     </a>
@@ -93,11 +94,11 @@ export default function CarService({ content: c, locale }: Props) {
         />
         <main>
           <Hero c={c} />
-          <Stats c={c} />
-          <Services c={c} />
+          <VehicleTypes c={c} />
           <About c={c} />
-          <Process c={c} />
-          <Pricing c={c} />
+          <Services c={c} />
+          <SpareParts c={c} />
+          <Gallery c={c} />
           <Testimonials c={c} />
           <Brands c={c} />
           <Contact c={c} />
@@ -141,7 +142,7 @@ function TopBar({ c }: { c: CarServiceContent }) {
 }
 
 function Hero({ c }: { c: CarServiceContent }) {
-  const hero = c.hero;
+  const hero = c.hero as typeof c.hero & { whatsappCta?: { title: string; url: string } };
   return (
     <section id={hero.id} className="relative isolate scroll-mt-20 overflow-hidden bg-neutral-950 text-white">
       <Photo src={hero.image} label={hero.imageLabel} tone="dark" priority className="absolute inset-0 -z-10" />
@@ -170,6 +171,17 @@ function Hero({ c }: { c: CarServiceContent }) {
               <PhoneIcon className="h-4 w-4" aria-hidden="true" />
               {hero.secondaryCta.title}
             </a>
+            {hero.whatsappCta && (
+              <a
+                href={hero.whatsappCta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-7 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:brightness-110"
+              >
+                <ChatBubbleLeftRightIcon className="h-4 w-4" aria-hidden="true" />
+                {hero.whatsappCta.title}
+              </a>
+            )}
           </div>
           <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-white/80">
             {hero.features.map((feature) => (
@@ -188,14 +200,14 @@ function Hero({ c }: { c: CarServiceContent }) {
   );
 }
 
-function Stats({ c }: { c: CarServiceContent }) {
+function VehicleTypes({ c }: { c: CarServiceContent }) {
   return (
     <section className="bg-brand text-on-brand">
       <dl className="mx-auto grid max-w-[1920px] grid-cols-2 px-6 lg:grid-cols-4 lg:px-8">
         {c.stats.map((stat) => (
-          <div key={stat.label} className="border-on-brand/20 px-2 py-10 text-center lg:border-l lg:first:border-l-0">
+          <div key={stat.label} className="border-on-brand/20 px-4 py-10 text-center lg:border-l lg:first:border-l-0">
             <dt className="sr-only">{stat.label}</dt>
-            <dd className="font-display text-5xl font-bold lg:text-6xl">{stat.value}</dd>
+            <dd className="font-display text-4xl font-bold uppercase sm:text-5xl lg:text-6xl">{stat.value}</dd>
             <dd className="mt-2 text-sm font-semibold uppercase tracking-wider opacity-80">{stat.label}</dd>
           </div>
         ))}
@@ -204,7 +216,18 @@ function Stats({ c }: { c: CarServiceContent }) {
   );
 }
 
-function SectionHeading({ eyebrow, title, description, light = false }: { eyebrow: string; title: string; description?: string; light?: boolean }) {
+function SectionHeading({ eyebrow, title, description, light = false, center = false }: { eyebrow: string; title: string; description?: string; light?: boolean; center?: boolean }) {
+  if (center) {
+    return (
+      <Reveal className="mx-auto max-w-3xl text-center">
+        <div className="flex justify-center">
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </div>
+        <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-none sm:text-5xl lg:text-6xl">{title}</h2>
+        {description && <p className={`mt-6 text-lg leading-8 ${light ? "text-white/60" : "text-neutral-600"}`}>{description}</p>}
+      </Reveal>
+    );
+  }
   return (
     <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
       <div>
@@ -299,123 +322,121 @@ function About({ c }: { c: CarServiceContent }) {
   );
 }
 
-function Process({ c }: { c: CarServiceContent }) {
-  const process = c.process;
+function SpareParts({ c }: { c: CarServiceContent }) {
+  const sp = (c as unknown as { spareParts: { id: string; eyebrow: string; title: string; description: string; note: string; items: { icon: string; title: string; description: string }[]; cta: { title: string; url: string } } }).spareParts;
   return (
-    <section id={process.id} className="scroll-mt-20 bg-neutral-950 py-24 text-white sm:py-32">
+    <section id={sp.id} className="scroll-mt-20 bg-neutral-950 py-24 text-white sm:py-32">
       <div className="mx-auto max-w-[1920px] px-6 lg:px-8">
-        <SectionHeading eyebrow={process.eyebrow} title={process.title} light />
-        <div className="relative mt-20">
-          <span aria-hidden="true" className="absolute left-0 right-0 top-10 hidden border-t border-dashed border-white/20 lg:block" />
-          <ol className="relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {process.steps.map((step, index) => (
-            <li key={step.title} className="relative">
-              <Reveal delay={index * 0.1}>
-                <span className="relative grid h-20 w-20 place-items-center rounded-full bg-neutral-950 ring-1 ring-white/15">
-                  <span className="font-display text-4xl font-bold text-transparent [-webkit-text-stroke:1.5px_rgb(var(--color-brand))]">
-                    0{index + 1}
+        <SectionHeading eyebrow={sp.eyebrow} title={sp.title} description={sp.description} light />
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {sp.items.map((item, index) => {
+            const Icon = serviceIcons[item.icon] ?? WrenchScrewdriverIcon;
+            return (
+              <Reveal key={item.title} delay={index * 0.08}>
+                <div className="h-full rounded-2xl bg-white/5 p-8 ring-1 ring-white/10 transition hover:bg-white/10">
+                  <span className="grid h-14 w-14 place-items-center rounded-xl bg-brand text-on-brand">
+                    <Icon className="h-7 w-7" aria-hidden="true" />
                   </span>
-                </span>
-                <h3 className="mt-8 font-display text-2xl font-semibold uppercase">{step.title}</h3>
-                <p className="mt-3 leading-7 text-white/60">{step.description}</p>
-              </Reveal>
-            </li>
-          ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Pricing({ c }: { c: CarServiceContent }) {
-  const pricing = c.pricing;
-  return (
-    <section id={pricing.id} className="scroll-mt-20 bg-neutral-100 py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <Reveal className="text-center">
-          <div className="flex justify-center">
-            <Eyebrow>{pricing.eyebrow}</Eyebrow>
-          </div>
-          <h2 className="mt-4 font-display text-4xl font-bold uppercase sm:text-5xl lg:text-6xl">{pricing.title}</h2>
-        </Reveal>
-        <div className="mt-16 grid items-center gap-6 lg:grid-cols-3">
-          {pricing.packages.map((pkg, index) => (
-            <Reveal key={pkg.name} delay={index * 0.08}>
-              <div
-                className={`relative rounded-2xl p-8 sm:p-10 ${
-                  pkg.featured ? "bg-neutral-950 text-white shadow-2xl lg:py-14" : "bg-white shadow-sm"
-                }`}
-              >
-                {pkg.featured && (
-                  <span className="absolute -top-3 left-8 rounded-md bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wider text-on-brand">
-                    {pricing.popular}
-                  </span>
-                )}
-                <h3 className="font-display text-2xl font-semibold uppercase">{pkg.name}</h3>
-                <p className="mt-6 flex items-baseline gap-2">
-                  <span className={`font-display text-6xl font-bold ${pkg.featured ? "text-brand" : ""}`}>{pkg.price}</span>
-                  <span className={`text-sm ${pkg.featured ? "text-white/60" : "text-neutral-500"}`}>{pkg.period}</span>
-                </p>
-                <ul className={`mt-8 space-y-3 border-t pt-8 ${pkg.featured ? "border-white/10" : "border-neutral-900/10"}`}>
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-sm">
-                      <CheckIcon className="h-5 w-5 flex-none text-brand" aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={c.cta.url}
-                  className={`mt-10 block rounded-md px-6 py-4 text-center text-sm font-bold uppercase tracking-wider transition ${
-                    pkg.featured
-                      ? "bg-brand text-on-brand hover:brightness-110"
-                      : "bg-neutral-950 text-white hover:bg-brand hover:text-on-brand"
-                  }`}
-                >
-                  {pricing.button}
-                </a>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Testimonials({ c }: { c: CarServiceContent }) {
-  const testimonials = c.testimonials;
-  return (
-    <section className="py-24 sm:py-32">
-      <div className="mx-auto max-w-[1920px] px-6 lg:px-8">
-        <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.title} />
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {testimonials.items.map((item, index) => (
-            <Reveal key={item.name} delay={index * 0.08}>
-              <figure className="relative flex h-full flex-col rounded-2xl bg-neutral-100 p-8 sm:p-10">
-                <span aria-hidden="true" className="absolute right-8 top-4 font-display text-8xl leading-none text-brand/20">
-                  &rdquo;
-                </span>
-                <div className="flex gap-1 text-brand" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <StarIcon key={star} className="h-5 w-5" />
-                  ))}
+                  <h3 className="mt-6 font-display text-xl font-semibold uppercase">{item.title}</h3>
+                  <p className="mt-3 leading-7 text-white/60">{item.description}</p>
                 </div>
-                <blockquote className="mt-6 flex-1 text-lg leading-8">{item.quote}</blockquote>
-                <figcaption className="mt-8 flex items-center gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-neutral-950 font-display text-lg font-bold text-white">
-                    {item.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="block font-semibold">{item.name}</span>
-                    <span className="text-sm text-neutral-500">{item.car}</span>
-                  </span>
+              </Reveal>
+            );
+          })}
+        </div>
+        <Reveal className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand/10 p-8 ring-1 ring-brand/30 sm:flex-row sm:items-center">
+          <p className="max-w-3xl text-sm leading-7 text-white/80">
+            <span className="font-semibold text-white">Note: </span>
+            {sp.note}
+          </p>
+          <a
+            href={sp.cta.url}
+            className="inline-flex flex-none items-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wider text-on-brand transition hover:brightness-110"
+          >
+            {sp.cta.title}
+            <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Gallery({ c }: { c: CarServiceContent }) {
+  const gallery = (c as unknown as { gallery: { id: string; eyebrow: string; title: string; description: string; items: { image: string; label: string; caption: string }[] } }).gallery;
+  return (
+    <section id={gallery.id} className="scroll-mt-20 bg-neutral-100 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1920px] px-6 lg:px-8">
+        <SectionHeading eyebrow={gallery.eyebrow} title={gallery.title} description={gallery.description} />
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {gallery.items.map((item, index) => (
+            <Reveal key={`${item.caption}-${index}`} delay={(index % 4) * 0.08}>
+              <figure className="group overflow-hidden rounded-2xl bg-white shadow-sm">
+                <Photo
+                  src={item.image}
+                  label={item.label}
+                  className="aspect-[4/3] transition duration-500 group-hover:scale-[1.02]"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                />
+                <figcaption className="border-t border-neutral-100 px-5 py-4 text-sm font-medium text-neutral-600">
+                  {item.caption}
                 </figcaption>
               </figure>
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+type ReviewItem = { quote: string; name: string; car: string };
+
+function Testimonials({ c }: { c: CarServiceContent }) {
+  const t = c.testimonials as typeof c.testimonials & { id?: string; placeholderTitle?: string; placeholderBody?: string };
+  const items = (t.items as unknown as ReviewItem[]) ?? [];
+  return (
+    <section id={t.id ?? "reviews"} className="scroll-mt-20 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1920px] px-6 lg:px-8">
+        <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+        {items.length > 0 ? (
+          <div className="mt-16 grid gap-6 lg:grid-cols-3">
+            {items.map((item, index) => (
+              <Reveal key={item.name} delay={index * 0.08}>
+                <figure className="relative flex h-full flex-col rounded-2xl bg-neutral-100 p-8 sm:p-10">
+                  <span aria-hidden="true" className="absolute right-8 top-4 font-display text-8xl leading-none text-brand/20">
+                    &rdquo;
+                  </span>
+                  <div className="flex gap-1 text-brand" aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((star) => (
+                      <StarIcon key={star} className="h-5 w-5" />
+                    ))}
+                  </div>
+                  <blockquote className="mt-6 flex-1 text-lg leading-8">{item.quote}</blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-neutral-950 font-display text-lg font-bold text-white">
+                      {item.name.charAt(0)}
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{item.name}</span>
+                      <span className="text-sm text-neutral-500">{item.car}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <Reveal className="mt-16">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-8 py-14 text-center">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand/10 text-brand">
+                <StarIcon className="h-7 w-7" aria-hidden="true" />
+              </div>
+              <h3 className="mt-6 font-display text-2xl font-semibold uppercase text-neutral-900">{t.placeholderTitle}</h3>
+              <p className="mt-3 leading-7 text-neutral-600">{t.placeholderBody}</p>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );
@@ -439,10 +460,11 @@ function Brands({ c }: { c: CarServiceContent }) {
 }
 
 function Contact({ c }: { c: CarServiceContent }) {
-  const contact = c.contact;
+  const contact = c.contact as typeof c.contact & { whatsappLabel?: string; whatsappNumber?: string; whatsappUrl?: string };
   const items = [
     { icon: MapPinIcon, label: contact.addressLabel, value: c.topbar.address },
     { icon: PhoneIcon, label: contact.phoneLabel, value: c.topbar.phone, href: tel(c.topbar.phone) },
+    { icon: ChatBubbleLeftRightIcon, label: contact.whatsappLabel ?? "WhatsApp", value: contact.whatsappNumber ?? "", href: contact.whatsappUrl ?? "#" },
     { icon: EnvelopeIcon, label: contact.emailLabel, value: c.topbar.email, href: `mailto:${c.topbar.email}` },
     { icon: ClockIcon, label: contact.hoursLabel, value: c.topbar.hours },
   ];
@@ -460,9 +482,9 @@ function Contact({ c }: { c: CarServiceContent }) {
                   <item.icon className="h-5 w-5" aria-hidden="true" />
                   {item.label}
                 </dt>
-                <dd className="mt-3 font-medium">
+                <dd className="mt-3 font-medium break-words">
                   {item.href ? (
-                    <a href={item.href} className="after:absolute after:inset-0">
+                    <a href={item.href} className="after:absolute after:inset-0" target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}>
                       {item.value}
                     </a>
                   ) : (
@@ -487,7 +509,7 @@ function Contact({ c }: { c: CarServiceContent }) {
 }
 
 function Footer({ c }: { c: CarServiceContent }) {
-  const footer = c.footer;
+  const footer = c.footer as typeof c.footer & { whatsappLabel?: string; whatsappUrl?: string };
   const year = new Date().getFullYear();
   return (
     <footer className="bg-black text-white/60">
@@ -534,6 +556,10 @@ function Footer({ c }: { c: CarServiceContent }) {
             <li className="flex gap-3">
               <PhoneIcon className="h-5 w-5 flex-none text-brand" aria-hidden="true" />
               <a href={tel(c.topbar.phone)} className="transition hover:text-white">{c.topbar.phone}</a>
+            </li>
+            <li className="flex gap-3">
+              <ChatBubbleLeftRightIcon className="h-5 w-5 flex-none text-brand" aria-hidden="true" />
+              <a href={footer.whatsappUrl ?? "#"} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">{footer.whatsappLabel ?? "WhatsApp"}: {c.contact.whatsappNumber}</a>
             </li>
             <li className="flex gap-3">
               <EnvelopeIcon className="h-5 w-5 flex-none text-brand" aria-hidden="true" />

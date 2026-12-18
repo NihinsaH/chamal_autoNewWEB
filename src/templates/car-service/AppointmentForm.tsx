@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FormEvent } from "react";
 
@@ -14,13 +14,15 @@ type AppointmentFormProps = {
     date: string;
     submit: string;
     services: string[];
+    note?: string;
   };
 };
 
 const inputClass =
   "w-full rounded-lg bg-neutral-100 px-4 py-3 text-sm text-neutral-900 outline-none ring-1 ring-inset ring-neutral-200 transition placeholder:text-neutral-400 focus:bg-white focus:ring-2 focus:ring-brand";
 
-// Demo booking form: opens the visitor's mail client with the request filled in
+// Enquiry form: opens the visitor's mail client with the request filled in.
+// This does NOT submit to a backend. Connect to a real backend/service to collect enquiries automatically.
 export default function AppointmentForm({ email, labels }: AppointmentFormProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,7 +34,7 @@ export default function AppointmentForm({ email, labels }: AppointmentFormProps)
       `${labels.service}: ${data.get("service")}`,
       `${labels.date}: ${data.get("date")}`,
     ].join("\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(labels.title)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(labels.title + " - CHAMAL AUTO PARTS GARAGE")}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -74,6 +76,7 @@ export default function AppointmentForm({ email, labels }: AppointmentFormProps)
       >
         {labels.submit}
       </button>
+      {labels.note && <p className="mt-4 text-xs leading-5 text-neutral-500">{labels.note}</p>}
     </form>
   );
 }
