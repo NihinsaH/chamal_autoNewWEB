@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "title": "AutoMax — Car service Zagreb",
+    "description": "Service and repair for all car makes. Minor and major service, diagnostics, brakes, air conditioning and tyres."
+  },
+  "general": {
+    "companyName": "AutoMax",
+    "companyTagline": "Car service",
+    "open": "Open menu",
+    "close": "Close menu",
+    "backToTop": "Back to top",
+    "colorPicker": "Choose color",
+    "copyright": "AutoMax Ltd. All rights reserved."
+  },
+  "topbar": {
+    "hours": "Mon–Fri 7:30–19:00 · Sat 8:00–13:00",
+    "phone": "+385 1 345 6789",
+    "email": "service@example.com",
+    "address": "Slavonska avenija 50, Zagreb"
+  },
+  "nav": [
+    { "title": "Services", "id": "services" },
+    { "title": "About", "id": "about" },
+    { "title": "How we work", "id": "process" },
+    { "title": "Prices", "id": "prices" },
+    { "title": "Contact", "id": "contact" }
+  ],
+  "cta": { "title": "Book service", "url": "#booking" },
+  "hero": {
+    "id": "booking",
+    "eyebrow": "Authorised service · since 2005",
+    "titleStart": "Reliable service for",
+    "titleHighlight": "your car",
+    "description": "Fast diagnostics, genuine parts and fair prices. We service all makes of cars and vans.",
+    "primaryCta": { "title": "Our services", "url": "#services" },
+    "secondaryCta": { "title": "Call us", "url": "tel:+38513456789" },
+    "features": ["Warranty on all work", "Genuine parts", "Courtesy car"],
+    "image": "/images/car-service/hero.jpg",
+    "imageLabel": "Hero · 1920×1080",
+    "form": {
+      "title": "Book an appointment",
+      "description": "Send us a request and we'll get back to you within an hour.",
+      "name": "Full name",
+      "phone": "Phone",
+      "car": "Car make and model",
+      "service": "Service",
+      "date": "Preferred date",
+      "submit": "Send request",
+      "services": ["Minor service", "Major service", "Diagnostics", "Brakes", "Air conditioning", "Tyres", "Other"]
+    }
+  },
+  "stats": [
+    { "value": "20+", "label": "years of experience" },
+    { "value": "15,000+", "label": "cars serviced" },
+    { "value": "12", "label": "certified mechanics" },
+    { "value": "4.9", "label": "average rating" }
+  ],
+  "services": {
+    "id": "services",
+    "eyebrow": "Services",
+    "title": "Everything your car needs",
+    "description": "From routine maintenance to complex repairs — modern equipment and experienced mechanics under one roof.",
+    "items": [
+      { "icon": "wrench", "title": "Routine service", "description": "Minor and major service to manufacturer spec, keeping your warranty intact.", "price": "from €89" },
+      { "icon": "chip", "title": "Computer diagnostics", "description": "Fast fault code reading and precise troubleshooting.", "price": "from €35" },
+      { "icon": "shield", "title": "Brakes", "description": "Pads, discs and brake fluid replacement with a full system check.", "price": "from €70" },
+      { "icon": "cloud", "title": "Air conditioning", "description": "Recharge, disinfection and A/C repairs.", "price": "from €55" },
+      { "icon": "bolt", "title": "Auto electrics", "description": "Batteries, alternators, electronics and lighting.", "price": "from €40" },
+      { "icon": "cog", "title": "Tyres & alignment", "description": "Tyre fitting and balancing, wheel alignment and tyre storage.", "price": "from €30" }
+    ]
+  },
+  "about": {
+    "id": "about",
+    "eyebrow": "Why us",
+    "title": "A garage trusted by over 5,000 drivers",
+    "description": "AutoMax is a family-run garage with more than 20 years of experience. We invest in the latest diagnostic equipment and ongoing training, and agree every repair with you up front — no hidden costs.",
+    "image": "/images/car-service/about-workshop.jpg",
+    "imageLabel": "Workshop · 900×1100",
+    "badge": { "value": "20+", "label": "years of experience" },
+    "checklist": [
+      "Fixed quote before any repair",
+      "12-month warranty on labour",
+      "Genuine and OEM parts",
+      "Courtesy car on request",
+      "Online status tracking",
+      "Pay in instalments"
+    ],
+    "phoneLabel": "Have a question? Call"
+  },
+  "process": {
+    "id": "process",
+    "eyebrow": "How we work",
+    "title": "Back on the road in 4 steps",
+    "steps": [
+      { "title": "Book", "description": "Online, by phone or in person — pick a time that suits you." },
+      { "title": "Diagnose", "description": "We inspect your car and send you a quote before any work starts." },
+      { "title": "Repair", "description": "Once you approve, we fix it quickly and properly." },
+      { "title": "Pick up", "description": "Your car comes back washed, with an invoice and a clear explanation." }
+    ]
+  },
+  "pricing": {
+    "id": "prices",
+    "eyebrow": "Packages",
+    "title": "Service packages",
+    "popular": "Most popular",
+    "button": "Choose package",
+    "packages": [
+      { "name": "Minor service", "price": "€89", "period": "labour included", "featured": false, "features": ["Oil and oil filter change", "Fluid level check", "Brake check", "Fault code reading"] },
+      { "name": "Major service", "price": "€249", "period": "labour included", "featured": true, "features": ["Everything in minor service", "All filters replaced", "Spark plugs replaced", "Suspension check", "Free car wash"] },
+      { "name": "Premium", "price": "€399", "period": "labour included", "featured": false, "features": ["Everything in major service", "A/C service", "Brake fluid", "Courtesy car"] }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Reviews",
+    "title": "What our customers say",
+    "items": [
+      { "quote": "Fast, fair and no surprises on the invoice. Finally a garage I can trust.", "name": "Tomislav R.", "car": "Škoda Octavia" },
+      { "quote": "Their diagnostics found a fault two other garages missed. Highly recommended!", "name": "Martina J.", "car": "Volkswagen Golf" },
+      { "quote": "A courtesy car and my car returned washed. That kind of service is rare.", "name": "Dario M.", "car": "BMW 3 Series" }
+    ]
+  },
+  "brands": {
+    "title": "We service all makes",
+    "items": ["Volkswagen", "Škoda", "Audi", "BMW", "Mercedes", "Renault", "Peugeot", "Toyota"]
+  },
+  "contact": {
+    "id": "contact",
+    "eyebrow": "Contact",
+    "title": "Visit us",
+    "description": "You'll find us on Slavonska avenija, with plenty of customer parking.",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "hoursLabel": "Opening hours",
+    "mapLabel": "Map · Google Maps",
+    "mapConsent": {"text": "The map is loaded from Google Maps, which sets its own cookies. We'll show it once you accept marketing cookies.", "button": "Accept and show map", "openLink": "Open in Google Maps"}
+  },
+  "footer": {
+    "description": "A family-run garage with over 20 years of experience. Service and repair for all car makes.",
+    "servicesTitle": "Services",
+    "navTitle": "Menu",
+    "contactTitle": "Contact",
+    "social": [
+      { "name": "Facebook", "href": "#" },
+      { "name": "Instagram", "href": "#" },
+      { "name": "YouTube", "href": "#" }
+    ]
+  }
+}

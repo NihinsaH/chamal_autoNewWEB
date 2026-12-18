@@ -1,0 +1,41 @@
+# AutoMax Car service
+
+> Service and repair for all car makes. Minor and major service, diagnostics, brakes, air conditioning and tyres.
+
+A family-run garage with over 20 years of experience. Service and repair for all car makes.
+
+## Services
+Everything your car needs
+From routine maintenance to complex repairs — modern equipment and experienced mechanics under one roof.
+- Routine service
+- Computer diagnostics
+- Brakes
+- Air conditioning
+- Auto electrics
+- Tyres & alignment
+
+## About
+A garage trusted by over 5,000 drivers
+AutoMax is a family-run garage with more than 20 years of experience. We invest in the latest diagnostic equipment and ongoing training, and agree every repair with you up front — no hidden costs.
+
+## How we work
+Back on the road in 4 steps
+- Book
+- Diagnose
+- Repair
+- Pick up
+
+## Prices
+Service packages
+- Minor service
+- Major service
+- Premium
+
+## Contact
+Visit us
+You'll find us on Slavonska avenija, with plenty of customer parking.
+
+## Contact
+- Address: Slavonska avenija 50, Zagreb
+- Phone: +385 1 345 6789
+- E-mail: service@example.com
