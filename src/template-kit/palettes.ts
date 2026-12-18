@@ -36,6 +36,7 @@ export const hairSalonPalettes: Palette[] = [
 
 // Car service: bright brand colors on dark backgrounds
 export const carServicePalettes: Palette[] = [
+  { brand: "15 42 82", accent: "234 88 12" }, // navy & orange (default)
   { brand: "220 38 38", accent: "248 113 113" }, // red
   { brand: "250 204 21", accent: "253 224 71", onBrand: "10 10 10", onAccent: "10 10 10" }, // yellow
   { brand: "37 99 235", accent: "96 165 250" }, // blue
