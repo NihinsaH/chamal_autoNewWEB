@@ -139,7 +139,7 @@
     "emailLabel": "E-mail",
     "hoursLabel": "Opening hours",
     "whatsappLabel": "WhatsApp",
-    "whatsappNumber": "[WhatsApp Number Placeholder]",
+    "whatsappNumber": "0766811612",
     "whatsappUrl": "https://wa.me/94766811612",
     "mapLabel": "Map – Google Maps",
     "mapConsent": {"text": "The map is loaded from Google Maps, which may set its own cookies. It will be shown only after you accept marketing cookies.", "button": "Accept and show map", "openLink": "Open in Google Maps"}
